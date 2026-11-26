@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\SkillController;
+use App\Http\Controllers\SkillVideoController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -21,6 +22,19 @@ Route::middleware('auth')->group(function () {
 
     // Skill Management Routes
     Route::resource('skills', SkillController::class);
+
+    // Skill Video Routes
+    Route::get('/skills/{skill}/videos', [SkillVideoController::class, 'index'])
+        ->name('skills.videos.index');
+
+    Route::get('/skills/{skill}/videos/create', [SkillVideoController::class, 'create'])
+        ->name('skills.videos.create');
+
+    Route::post('/skills/{skill}/videos', [SkillVideoController::class, 'store'])
+        ->name('skills.videos.store');
+
+    Route::delete('/skills/{skill}/videos/{video}', [SkillVideoController::class, 'destroy'])
+        ->name('skills.videos.destroy');
 
 });
 

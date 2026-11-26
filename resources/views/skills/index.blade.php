@@ -42,8 +42,14 @@
                             Added by: {{ $skill->user->name }}
                         </p>
 
-                        @if ($skill->user_id === auth()->id())
-                            <div class="flex gap-3 mt-4">
+                        <div class="flex gap-3 mt-4">
+
+                            <a href="{{ route('skills.videos.index', $skill->id) }}"
+                               style="background: #059669; color: white; padding: 8px 16px; border-radius: 6px; font-weight: bold; text-decoration: none;">
+                                View Videos
+                            </a>
+
+                            @if ($skill->user_id === auth()->id())
 
                                 <a href="{{ route('skills.edit', $skill->id) }}"
                                    style="background: #2563eb; color: white; padding: 8px 16px; border-radius: 6px; font-weight: bold; text-decoration: none;">
@@ -64,8 +70,9 @@
 
                                 </form>
 
-                            </div>
-                        @endif
+                            @endif
+
+                        </div>
 
                     </div>
                 @empty
