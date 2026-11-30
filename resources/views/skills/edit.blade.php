@@ -37,6 +37,38 @@
                         @enderror
                     </div>
 
+                    <!-- Category -->
+                    <div class="mb-4">
+                        <label for="category_id" class="block font-medium text-gray-700">
+                            Select Category
+                        </label>
+
+                        <select
+                            name="category_id"
+                            id="category_id"
+                            style="color: #111827; background-color: #ffffff;"
+                            class="w-full border border-gray-300 rounded-md shadow-sm mt-1 px-3 py-2"
+                            required
+                        >
+                            <option value="">-- Select a Category --</option>
+
+                            @foreach ($categories as $category)
+                                <option
+                                    value="{{ $category->id }}"
+                                    {{ old('category_id', $skill->category_id) == $category->id ? 'selected' : '' }}
+                                >
+                                    {{ $category->name }}
+                                </option>
+                            @endforeach
+                        </select>
+
+                        @error('category_id')
+                            <p class="text-red-600 text-sm mt-1">
+                                {{ $message }}
+                            </p>
+                        @enderror
+                    </div>
+
                     <!-- Description -->
                     <div class="mb-4">
                         <label for="description" class="block font-medium text-gray-700">
@@ -63,7 +95,7 @@
 
                         <button
                             type="submit"
-                            style="background-color: #2563eb; color: #ffffff;"
+                            style="background-color: #2563eb !important; color: #ffffff !important;"
                             class="inline-block font-semibold px-5 py-2 rounded-lg hover:opacity-90"
                         >
                             Update Skill
@@ -71,7 +103,7 @@
 
                         <a
                             href="{{ route('skills.index') }}"
-                            style="background-color: #6b7280; color: #ffffff;"
+                            style="background-color: #6b7280 !important; color: #ffffff !important;"
                             class="inline-block font-semibold px-5 py-2 rounded-lg hover:opacity-90"
                         >
                             Cancel

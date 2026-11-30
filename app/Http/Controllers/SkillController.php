@@ -3,18 +3,34 @@
 namespace App\Http\Controllers;
 
 use App\Models\Skill;
+use App\Models\Category;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 class SkillController extends Controller
 {
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        $skills = Skill::with('user')->latest()->paginate(10);
+    $query = Skill::with(['user', 'category'])->latest();
 
-        return view('skills.index', compact('skills'));
+    // Search by Skill Name
+    if ($request->filled('search')) {
+        $query->where('name', 'like', '%' . $request->search . '%');
+    }
+
+    // Filter by Category
+    if ($request->filled('category_id')) {
+        $query->where('category_id', $request->category_id);
+    }
+
+    $skills = $query->paginate(10)->withQueryString();
+
+    $categories = Category::orderBy('name')->get();
+
+    return view('skills.index', compact('skills', 'categories'));
     }
 
     /**
@@ -22,7 +38,9 @@ class SkillController extends Controller
      */
     public function create()
     {
-        return view('skills.create');
+        $categories = Category::orderBy('name')->get();
+
+        return view('skills.create', compact('categories'));
     }
 
     /**
@@ -32,6 +50,7 @@ class SkillController extends Controller
     {
         $validated = $request->validate([
             'name' => 'required|string|max:255',
+            'category_id' => 'required|exists:categories,id',
             'description' => 'nullable|string',
         ]);
 
@@ -46,7 +65,7 @@ class SkillController extends Controller
      */
     public function show(string $id)
     {
-        $skill = Skill::with('user')->findOrFail($id);
+        $skill = Skill::with(['user', 'category', 'videos'])->findOrFail($id);
 
         return view('skills.show', compact('skill'));
     }
@@ -58,7 +77,9 @@ class SkillController extends Controller
     {
         $skill = auth()->user()->skills()->findOrFail($id);
 
-        return view('skills.edit', compact('skill'));
+        $categories = Category::orderBy('name')->get();
+
+        return view('skills.edit', compact('skill', 'categories'));
     }
 
     /**
@@ -70,6 +91,7 @@ class SkillController extends Controller
 
         $validated = $request->validate([
             'name' => 'required|string|max:255',
+            'category_id' => 'required|exists:categories,id',
             'description' => 'nullable|string',
         ]);
 

@@ -3,6 +3,7 @@
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\SkillController;
 use App\Http\Controllers\SkillVideoController;
+use App\Http\Controllers\CategoryController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -35,6 +36,9 @@ Route::middleware('auth')->group(function () {
 
     Route::delete('/skills/{skill}/videos/{video}', [SkillVideoController::class, 'destroy'])
         ->name('skills.videos.destroy');
+
+    // Category Management Routes
+    Route::resource('categories', CategoryController::class);
 
 });
 

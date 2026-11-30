@@ -10,6 +10,7 @@ class Skill extends Model
 {
     protected $fillable = [
         'user_id',
+        'category_id',
         'name',
         'description',
     ];
@@ -17,6 +18,11 @@ class Skill extends Model
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
+    }
+
+    public function category(): BelongsTo
+    {
+        return $this->belongsTo(Category::class);
     }
 
     public function videos(): HasMany
