@@ -29,4 +29,9 @@ class Skill extends Model
     {
         return $this->hasMany(SkillVideo::class);
     }
+
+    public function exchangeRequests(): HasMany
+    {
+        return $this->hasMany(ExchangeRequest::class);
+    }
 }

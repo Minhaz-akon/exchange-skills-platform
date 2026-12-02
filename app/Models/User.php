@@ -23,6 +23,16 @@ class User extends Authenticatable
         return $this->hasMany(Skill::class);
     }
 
+    public function sentExchangeRequests(): HasMany
+    {
+        return $this->hasMany(ExchangeRequest::class, 'sender_id');
+    }
+
+    public function receivedExchangeRequests(): HasMany
+    {
+        return $this->hasMany(ExchangeRequest::class, 'receiver_id');
+    }
+
     protected function casts(): array
     {
         return [

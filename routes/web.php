@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\ExchangeRequestController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\SkillController;
 use App\Http\Controllers\SkillVideoController;
@@ -39,6 +40,25 @@ Route::middleware('auth')->group(function () {
 
     // Category Management Routes
     Route::resource('categories', CategoryController::class);
+
+    // Exchange Request Routes
+    Route::post('/skills/{skill}/exchange-requests', [ExchangeRequestController::class, 'store'])
+        ->name('exchange-requests.store');
+
+    Route::get('/my-requests/sent', [ExchangeRequestController::class, 'sent'])
+        ->name('exchange-requests.sent');
+
+    Route::get('/my-requests/received', [ExchangeRequestController::class, 'received'])
+        ->name('exchange-requests.received');
+
+    Route::patch('/exchange-requests/{exchangeRequest}/accept', [ExchangeRequestController::class, 'accept'])
+        ->name('exchange-requests.accept');
+
+    Route::patch('/exchange-requests/{exchangeRequest}/reject', [ExchangeRequestController::class, 'reject'])
+        ->name('exchange-requests.reject');
+
+    Route::patch('/exchange-requests/{exchangeRequest}/complete', [ExchangeRequestController::class, 'complete'])
+        ->name('exchange-requests.complete');
 
 });
 

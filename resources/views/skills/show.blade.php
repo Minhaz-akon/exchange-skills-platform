@@ -10,6 +10,19 @@
 
             <div class="bg-white p-6 shadow-sm sm:rounded-lg">
 
+                <!-- Success and Error Messages -->
+                @if (session('success'))
+                    <div style="background:#dcfce7;color:#166534;padding:12px;margin-bottom:15px;border-radius:6px;">
+                        {{ session('success') }}
+                    </div>
+                @endif
+
+                @if (session('error'))
+                    <div style="background:#fee2e2;color:#991b1b;padding:12px;margin-bottom:15px;border-radius:6px;">
+                        {{ session('error') }}
+                    </div>
+                @endif
+
                 <!-- Skill Information -->
                 <h3 class="text-2xl font-bold text-gray-800 mb-4">
                     {{ $skill->name }}
@@ -43,6 +56,68 @@
                         {{ $skill->user->name }}
                     </span>
                 </div>
+
+                <!-- Exchange Request Section -->
+                @if ($skill->user_id !== auth()->id())
+
+                    @php
+                        $hasActiveRequest = $skill->exchangeRequests()
+                            ->where('sender_id', auth()->id())
+                            ->whereIn('status', ['pending', 'accepted'])
+                            ->exists();
+                    @endphp
+
+                    <hr class="my-6">
+
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">
+                        Request Skill Exchange
+                    </h3>
+
+                    @if ($hasActiveRequest)
+
+                        <p style="background:#fef3c7;color:#92400e;padding:12px;border-radius:6px;">
+                            You have already sent an active request for this skill.
+                        </p>
+
+                    @else
+
+                        <form action="{{ route('exchange-requests.store', $skill->id) }}" method="POST">
+
+                            @csrf
+
+                            <div class="mb-4">
+                                <label for="message" class="block font-semibold text-gray-700 mb-2">
+                                    Message (Optional)
+                                </label>
+
+                                <textarea
+                                    name="message"
+                                    id="message"
+                                    rows="4"
+                                    maxlength="1000"
+                                    placeholder="Write a message to the skill owner..."
+                                    class="w-full border-gray-300 rounded-md shadow-sm"
+                                >{{ old('message') }}</textarea>
+
+                                @error('message')
+                                    <p class="text-red-600 text-sm mt-2">
+                                        {{ $message }}
+                                    </p>
+                                @enderror
+                            </div>
+
+                            <button
+                                type="submit"
+                                style="background:#2563eb;color:white;padding:10px 20px;border-radius:6px;font-weight:bold;border:none;cursor:pointer;"
+                            >
+                                Send Exchange Request
+                            </button>
+
+                        </form>
+
+                    @endif
+
+                @endif
 
                 <hr class="my-6">
 
