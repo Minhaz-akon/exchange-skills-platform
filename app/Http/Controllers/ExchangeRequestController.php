@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Conversation;
 use App\Models\Skill;
 use App\Models\ExchangeRequest;
 use Illuminate\Http\Request;
@@ -73,6 +74,16 @@ class ExchangeRequestController extends Controller
         $exchangeRequest->update([
             'status' => 'accepted',
         ]);
+
+        Conversation::firstOrCreate(
+        [
+            'exchange_request_id' => $exchangeRequest->id,
+        ],
+        [
+            'user_one_id' => $exchangeRequest->sender_id,
+            'user_two_id' => $exchangeRequest->receiver_id,
+        ]
+    );
 
         return back()->with('success', 'Exchange request accepted!');
     }

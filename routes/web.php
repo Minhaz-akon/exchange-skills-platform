@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\ConversationController;
 use App\Http\Controllers\ExchangeRequestController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\SkillController;
@@ -60,6 +61,27 @@ Route::middleware('auth')->group(function () {
     Route::patch('/exchange-requests/{exchangeRequest}/complete', [ExchangeRequestController::class, 'complete'])
         ->name('exchange-requests.complete');
 
+    // Messaging System Routes
+    Route::get('/conversations', [ConversationController::class, 'index'])
+        ->name('conversations.index');
+
+    Route::get('/conversations/{conversation}', [ConversationController::class, 'show'])
+        ->name('conversations.show');
+
+    Route::post('/conversations/{conversation}/messages', [ConversationController::class, 'store'])
+        ->name('conversations.messages.store');
+
+    // Delete a message for me
+    Route::delete('/conversations/{conversation}/messages/{message}/delete-for-me', [ConversationController::class, 'deleteForMe'])
+        ->name('conversations.messages.delete-for-me');
+
+    // Unsend a message for everyone
+    Route::delete('/conversations/{conversation}/messages/{message}/unsend', [ConversationController::class, 'unsend'])
+        ->name('conversations.messages.unsend');
+
+    // Clear chat history for me
+    Route::delete('/conversations/{conversation}/clear-history', [ConversationController::class, 'clearHistory'])
+        ->name('conversations.clear-history');
 });
 
 require __DIR__.'/auth.php';
